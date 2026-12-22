@@ -1,0 +1,906 @@
+# Sunny Meadow 1 | limit=6 | par=4 | hint=Tap a tile to hop there, or use the arrow keys.
+b o g c
+b b c c
+s b b b
+
+# Sunny Meadow 2 | limit=7 | par=5 | hint=Pits are bottomless. Plan around them.
+a b o a
+g b c s
+b b b b
+
+# Sunny Meadow 3 | limit=9 | par=7 | hint=Amber tiles crumble the moment you hop off them.
+b b o b
+s b c o
+b c g b
+
+# Sunny Meadow 4 | limit=9 | par=7 | hint=Safe tiles crack when you leave. Leave them again and they fall.
+a b b s
+o b a a
+o c b b
+b g c b
+
+# Sunny Meadow 5 | limit=10 | par=8 | hint=Every hop counts. Use the fewest moves for 3 stars.
+c b a c
+o g c s
+a c a b
+a o a a
+
+# Sunny Meadow 6 | limit=10 | par=9 | hint=Collect every energy core to power the battery!
+b c g b b
+o b a b c
+e a b b b
+b e a a s
+
+# Sunny Meadow 7 | limit=8 | par=7
+c c b s b
+b b b b o
+b b g b o
+c b a b e
+
+# Sunny Meadow 8 | limit=8 | par=7
+b a a a s
+g a a b c
+e b o o c
+b b c b b
+
+# Sunny Meadow 9 | limit=8 | par=7
+a a e e b
+o b b b g
+s a b o b
+b c c b c
+
+# Sunny Meadow 10 | limit=8 | par=7
+c g b b a
+a b b b b
+e o o b c
+a o b s c
+
+# Sunny Meadow 11 | limit=8 | par=7
+a b o e a
+b b b s c
+b a b o b
+g o a c a
+b a b b b
+
+# Sunny Meadow 12 | limit=8 | par=7
+o a b e g
+s c e b b
+a b b b b
+o b b b c
+b c a b b
+
+# Sunny Meadow 13 | limit=8 | par=7
+b a c c c
+s o o g b
+b c b b e
+a o b b a
+b b b b b
+
+# Sunny Meadow 14 | limit=8 | par=7
+c b b s e
+a b b b b
+b b c b o
+c c b a o
+o a g a b
+
+# Sunny Meadow 15 | limit=9 | par=8
+c o b b a
+b b e a o
+c b o b e
+b a g b b
+a b a s a
+
+# Sunny Meadow 16 | limit=11 | par=10 | hint=Spikes pop up every other move. Red: odd hops, Blue: even hops.
+b e b a b
+b c a x a
+s x x o b
+b o x o b
+a c g b b
+
+# Sunny Meadow 17 | limit=9 | par=8
+b o b b s
+b b a b o
+a b o e g
+c b e b a
+c c b b b
+
+# Sunny Meadow 18 | limit=9 | par=8
+c b b c g
+b b o o o
+b c a y a
+b a e s y
+b x e a b
+
+# Sunny Meadow 19 | limit=9 | par=8
+b b b c b
+b b b g c
+c b e o c
+o a b e o
+s a a b b
+
+# Sunny Meadow 20 | limit=9 | par=8 | boss=1
+e o o y o
+c g x x a
+y y c b s
+y a y a c
+b y b a b
+
+# Crystal Cliffs 1 | limit=11 | par=10
+c a b a b a
+b o a g c c
+c a b a a c
+b o b s b o
+e b b b b b
+
+# Crystal Cliffs 2 | limit=9 | par=8
+b y x e x c
+x c b a a c
+b c a o x o
+x a a s c g
+b b a c c b
+
+# Crystal Cliffs 3 | limit=9 | par=8
+a a b o a s
+c c e e o c
+b b a b a g
+a b c c b b
+b b b a a c
+
+# Crystal Cliffs 4 | limit=10 | par=9
+a s c b x b
+e a x y y x
+o a c b a b
+x a x c b o
+y b a a g b
+
+# Crystal Cliffs 5 | limit=10 | par=9
+b c b b b b
+b b b o s c
+b a b b c c
+e a a c c b
+o b g b b o
+
+# Crystal Cliffs 6 | limit=10 | par=9
+b e b x c b
+b o b y b b
+a s c c b y
+x b c g o a
+y e a o b b
+
+# Crystal Cliffs 7 | limit=10 | par=9
+e o b b c c
+b o b a a b
+b b c g o b
+b s b b a b
+b a a b b b
+
+# Crystal Cliffs 8 | limit=10 | par=9
+a x b b y b
+a c b y e c
+c x y a b o
+a a a b o a
+b b g o b s
+
+# Crystal Cliffs 9 | limit=12 | par=11
+e a b b c b
+a a c b a b
+o s g b a b
+b b o b b b
+b e c b o b
+
+# Crystal Cliffs 10 | limit=10 | par=9
+s b o g y a
+e c o b c b
+x a b a a b
+a b e o b c
+b a b b c x
+
+# Crystal Cliffs 11 | limit=10 | par=9 | hint=Portals: step on one and pop out of its twin.
+y a c b c y
+b x 4 c 4 o
+c b y a o e
+b b a g s b
+b a e a b b
+
+# Crystal Cliffs 12 | limit=10 | par=9
+s a o b o 3
+x x b a b e
+c c a 3 b a
+c o c b g b
+b a c y b c
+
+# Crystal Cliffs 13 | limit=11 | par=10
+c b o b b g
+a b b a b a
+e o b a b b
+o b s b a b
+b a a a b b
+
+# Crystal Cliffs 14 | limit=11 | par=10
+x o e b a o
+e 2 a g c s
+b b b b o b
+b b a 2 b a
+a b b c b b
+
+# Crystal Cliffs 15 | limit=11 | par=10
+c b e y o 2
+o b y x s b
+b b b b g b
+a a y 2 y b
+c a a c c b
+
+# Crystal Cliffs 16 | limit=11 | par=10
+a b a 2 b b
+e o b b c a
+b a b b b b
+b c s a c b
+b c 2 o g o
+
+# Crystal Cliffs 17 | limit=12 | par=11
+x b c e b o
+a e a y x b
+b x o a b s
+b o x b b b
+a x g a c b
+
+# Crystal Cliffs 18 | limit=11 | par=10
+y b a e o 3
+b y e x a 3
+x g x a o b
+x c s b b c
+b b b c o y
+
+# Crystal Cliffs 19 | limit=11 | par=10
+a a s a a b
+b c b b b a
+g b c o 1 a
+b o a o c b
+b c b e b 1
+
+# Crystal Cliffs 20 | limit=11 | par=10 | boss=1
+o a x c b o
+4 y a g b b
+b b c e c a
+b 4 y x x b
+a a e s x y
+
+# Spike Valley 1 | limit=11 | par=10
+b c y e a b
+g a b c s x
+o e o b c a
+e a a b c a
+o b c c a b
+b a a b b a
+
+# Spike Valley 2 | limit=12 | par=11
+b b o a b o
+s b e c 1 e
+a b o b b 1
+c b b b b b
+c a a b g c
+a b a b c b
+
+# Spike Valley 3 | limit=12 | par=11
+1 y b b c a
+b e a c c b
+b c e a c a
+o b a o c b
+g x 1 o b b
+b b b b s b
+
+# Spike Valley 4 | limit=13 | par=12
+y a 1 c c a
+e b b b 1 b
+b e o c a c
+e b b o y b
+a b a b b g
+s a c o c b
+
+# Spike Valley 5 | limit=13 | par=12
+c b b o b s
+c c b c b b
+a b b e a g
+b b b o b b
+c a c a o a
+b b c b e b
+
+# Spike Valley 6 | limit=13 | par=12
+y x y e y c
+c a s x 2 b
+g c b c b c
+a b o b a b
+x o o c 2 b
+a a a e b c
+
+# Spike Valley 7 | limit=12 | par=11
+b g x o b b
+c c a a c b
+a o b o e y
+c b c y c a
+y e b c a 4
+a 4 s c b y
+
+# Spike Valley 8 | limit=12 | par=11
+a b e c b b
+c b o b b b
+3 3 a c c c
+b b e o c a
+o g b s a b
+c b a b c a
+
+# Spike Valley 9 | limit=12 | par=11
+b b b a b c
+s b b o b x
+a y c x g a
+b c c o b b
+a o a e y a
+b e a b a x
+
+# Spike Valley 10 | limit=13 | par=12
+b b b a o g
+a s o a x b
+y b b 1 c c
+c c y a b y
+y o e a e c
+c c c 1 y b
+
+# Spike Valley 11 | limit=13 | par=12
+a b g a o e
+o b b c a b
+a s o a b 3
+b b b c c b
+a b e c b c
+c b b a e 3
+
+# Spike Valley 12 | limit=15 | par=14
+a o b b b b
+e a y c c b
+4 b g a a s
+4 c b c b e
+y x b c y o
+b b b e o c
+
+# Spike Valley 13 | limit=13 | par=12
+b b e c b o
+a a b b e x
+a b o y b a
+y c c s x b
+a b g o c b
+a c c c y c
+
+# Spike Valley 14 | limit=13 | par=12
+b b e b c b
+b b b o b b
+1 b c c g c
+c c b c o b
+o e c c b a
+s b 1 c b c
+
+# Spike Valley 15 | limit=13 | par=12
+x o 2 a e s
+e c a b b x
+g c o a y a
+b x x y a b
+b b c c b e
+c b x a 2 o
+
+# Spike Valley 16 | limit=13 | par=12
+e o a y o x
+a y b b s b
+1 a b o x 1
+y b b x b c
+a a g e a x
+x b c b b b
+
+# Spike Valley 17 | limit=13 | par=12
+b c o b b c
+s o b c a b
+a b e c b e
+b b b a a e
+b b b g b o
+b b c a b c
+
+# Spike Valley 18 | limit=15 | par=14
+x 4 o b e o
+a a a c a a
+c a b x c e
+a a b a c b
+e s g y a a
+c 4 c c a o
+
+# Spike Valley 19 | limit=13 | par=12
+a s c b a b
+a b b b c x
+3 o b b c b
+b b g 3 x c
+c c e a e o
+c b o y x e
+
+# Spike Valley 20 | limit=14 | par=13 | boss=1
+b c a b 1 o
+c 1 b b b g
+b b a b a b
+a a c c b o
+a b e a a b
+e a o b s a
+
+# Portal Peaks 1 | limit=14 | par=13
+y e y b b b
+a b c a b b
+e o c b c c
+o a b b a b
+a s a a g a
+c b o y a c
+
+# Portal Peaks 2 | limit=14 | par=13
+3 a y a x c
+b b c e e b
+s x g o y a
+b y c b c x
+x y y c o c
+b e 3 c c b
+
+# Portal Peaks 3 | limit=13 | par=13
+b b c a e b
+c b c b b o
+b b c c a b
+a b c b a e
+b b b c 1 g
+c 1 o e o s
+
+# Portal Peaks 4 | limit=14 | par=13
+b o b c b a
+b b a y b b
+c y g c b s
+c a x c c e
+b o c b c a
+e y x a o e
+
+# Portal Peaks 5 | limit=14 | par=13
+a a c a g e
+c y c o a b
+c b a o a c
+b x a y b b
+o a a b a b
+s c e y c c
+
+# Portal Peaks 6 | limit=14 | par=14
+b b 2 a b c
+b c o a b b
+e a c c c g
+b b c c a e
+a s c a c o
+2 a e o b a
+
+# Portal Peaks 7 | limit=14 | par=13
+b x b s o e
+c b 2 o x b
+2 b a a a y
+x b b c c e
+x b x a y g
+b b b o b b
+
+# Portal Peaks 8 | limit=14 | par=13
+b b c a c a
+o o a g b y
+b a x e a c
+b b s 4 x 4
+e b c a o c
+e a x b c a
+
+# Portal Peaks 9 | limit=14 | par=14
+c e b b c c
+c a b b b o
+a e a o o a
+b b c s b e
+b c c c b a
+b b a c c g
+
+# Portal Peaks 10 | limit=15 | par=14
+o c c b g o
+c b y a c 1
+c a c x e b
+b b a 1 b b
+c a a e c o
+b s b b y e
+
+# Portal Peaks 11 | limit=15 | par=14
+b b b s c b
+b e c x c g
+c x c b b b
+a o c 1 1 x
+a o b x y b
+b o a e a c
+
+# Portal Peaks 12 | limit=14 | par=14
+b b o o g c
+c 1 a c a b
+b b b b c b
+c b e b c c
+1 e b a o a
+e b a a c s
+
+# Portal Peaks 13 | limit=17 | par=16
+b b b s b x
+g a y a a o
+e c c c a x
+o b x c b a
+a y b x x x
+e a x b o a
+
+# Portal Peaks 14 | limit=15 | par=14
+b b b 3 b c
+a x o 3 a c
+e s b a o b
+y y b g c b
+e y o e b a
+b b a a b b
+
+# Portal Peaks 15 | limit=14 | par=14
+b b a a g o
+o s e c b a
+4 c b c a e
+b e a o a b
+4 c c c b b
+a c b b b b
+
+# Portal Peaks 16 | limit=15 | par=14
+s o c b b e
+a x o e b x
+x b c b e y
+a c a b c 3
+c c c b g b
+o b c c c 3
+
+# Portal Peaks 17 | limit=15 | par=14
+e x c s a c
+x b x o c c
+e b a c b c
+b a o c c o
+a b b a a y
+b a b x g b
+
+# Portal Peaks 18 | limit=14 | par=14
+b b b g a a
+b b c c 2 b
+b b b b c s
+b b b c 2 o
+b c a o o a
+b e b a e b
+
+# Portal Peaks 19 | limit=16 | par=15
+y b a e b b
+b 4 x a a a
+a c 4 o a b
+o e y c s o
+g b b a c c
+e y c a b x
+
+# Portal Peaks 20 | limit=15 | par=14 | boss=1
+s e a a b b
+b a b x a a
+b a a e b c
+b o c 1 o o
+c c 1 y a b
+a g a x b e
+
+# Storm Reach 1 | limit=14 | par=14
+b c b c g c
+b c b s o b
+b c b b a c
+b b a a b c
+c e c c o b
+o e a a b c
+
+# Storm Reach 2 | limit=15 | par=14
+e e y a b g
+b b b b e c
+o c x b c y
+4 b a o y a
+a o y 4 b c
+s b y b c c
+
+# Storm Reach 3 | limit=15 | par=14
+s o x b x e
+b b c o b o
+x b a b a y
+b c a x b 2
+g b c b c y
+b a e a a 2
+
+# Storm Reach 4 | limit=14 | par=14
+b c a b b b
+2 a a e o o
+b c b 2 c a
+b b c b e b
+e c b c b c
+o b s b g b
+
+# Storm Reach 5 | limit=15 | par=14
+o x o x c c
+g c b b x o
+x c c x b e
+b c b a e a
+c b a b b c
+c b s a b c
+
+# Storm Reach 6 | limit=15 | par=14
+a a x 4 e y
+e s b a a y
+x c o e b o
+b b 4 c c x
+c b c c o y
+c a c a b g
+
+# Storm Reach 7 | limit=14 | par=14
+a s c a a e
+b c o c g e
+e b b c o b
+a b o a b b
+b b a b 3 b
+b 3 c a b b
+
+# Storm Reach 8 | limit=15 | par=14
+b c y a a c
+3 c b b y b
+o a s b c c
+e a g o a c
+a e b x b o
+c y a e c 3
+
+# Storm Reach 9 | limit=15 | par=14
+b c y b y o
+x g a c y a
+y b x a c c
+o a y x e b
+s b x c b e
+b a b b a x
+
+# Storm Reach 10 | limit=16 | par=16
+g c b b e e
+b a o c s b
+b b a e c c
+b c 4 b c a
+a o b b b b
+b 4 c b b o
+
+# Storm Reach 11 | limit=15 | par=14
+c g a a a c
+b o c y a c
+c o b s e b
+c a c a b 4
+b a a c o a
+a b b 4 x e
+
+# Storm Reach 12 | limit=16 | par=15
+b y y 1 c b
+b b o c y b
+s a a b x c
+e b c b c g
+o a 1 e c o
+c c a y a y
+
+# Storm Reach 13 | limit=14 | par=14
+o a o e a a
+b b e c c s
+a b b b b b
+e c a a c b
+b c b c c a
+o b b g b b
+
+# Storm Reach 14 | limit=15 | par=14
+c o a e y x
+b e a a o 3
+c y a a o a
+b b a b s c
+b c a g x b
+a c e 3 x y
+
+# Storm Reach 15 | limit=15 | par=14
+a g b b c s
+2 y c a b b
+y b x a a c
+b b e y o c
+b a a b b 2
+b o e o a c
+
+# Storm Reach 16 | limit=14 | par=14
+b a o o a 3
+b b c c a a
+e c a o b c
+a b c b c c
+c e g c b 3
+b a b s e c
+
+# Storm Reach 17 | limit=16 | par=15
+b x x x a e
+c b x s a x
+b c b b b o
+g c b a o c
+a b x a a y
+o e e b c b
+
+# Storm Reach 18 | limit=16 | par=15
+o e a y 3 c
+a c 3 b y c
+e y a g c a
+e c a o x a
+x y a o b y
+a c b b b s
+
+# Storm Reach 19 | limit=14 | par=14
+2 a o c b c
+c c s g e c
+c b c c a a
+c c b b e c
+c b c c o a
+2 b o b a e
+
+# Storm Reach 20 | limit=15 | par=14 | boss=1
+b s a o y c
+x c a a b o
+b c 1 g 1 b
+b x e y a b
+b e o b c b
+a y b e c b
+
+# Echo Summit 1 | limit=15 | par=14
+b a b a a g y
+c c o c a b b
+c c c c e b o
+a a b a a b e
+o x a x a b b
+s a b a c b b
+
+# Echo Summit 2 | limit=14 | par=14
+b c b e a o b
+b b e b 2 a a
+a b c c a b a
+c b c b c b g
+c 2 c s a b b
+a a o o b b c
+
+# Echo Summit 3 | limit=15 | par=14
+o 1 b b o e y
+c b a b b b b
+b x o x c 1 y
+c c s c a b x
+a c a a c e a
+y b c c b c g
+
+# Echo Summit 4 | limit=15 | par=14
+c c x b x y 3
+x b a e y b c
+s y g c b c a
+a o c x b c c
+c e o c 3 b b
+b c b a o a x
+
+# Echo Summit 5 | limit=14 | par=14
+b a c a c e a
+b b o b b b o
+c e b b e b b
+c g a c b b a
+b b c c b c o
+c c a c c s b
+
+# Echo Summit 6 | limit=16 | par=15
+g x a 2 y b y
+b b x s y b a
+b x b o o c a
+x b e c b 2 e
+c y c b o c c
+b b x b a c a
+
+# Echo Summit 7 | limit=17 | par=16
+y b b 1 b c g
+b e b c c b y
+y o c a x b o
+e c y a a x e
+a o b a a y 1
+x b b b s b b
+
+# Echo Summit 8 | limit=14 | par=14
+b a s o b b a
+b b a c o c b
+b o g b 2 c 2
+a a a b a b b
+b b c c a b e
+c b b a e b b
+
+# Echo Summit 9 | limit=15 | par=14
+b b c c c a b
+b b b x y b o
+g b c b b b b
+b b b c y a x
+c b o c y o e
+c x y s b e b
+
+# Echo Summit 10 | limit=15 | par=14
+g y c b a c e
+y o a a s y x
+b a x b e b o
+a o c 3 y c x
+b 3 c b c b c
+c a x c c b c
+
+# Echo Summit 11 | limit=14 | par=14
+e a 3 a b o a
+b 3 o b a b b
+s c b c a c a
+b b c c o e e
+c b b b g c b
+b b a a a b c
+
+# Echo Summit 12 | limit=16 | par=15
+a o a b o c b
+b c a b c c c
+y c e a y b c
+o c y g c y c
+4 e y e 4 a y
+s a a c c x a
+
+# Echo Summit 13 | limit=16 | par=15
+o e a a x a y
+b b o c c a x
+a x b a a o c
+a a c a y e c
+b a c b g x a
+s c b c c x b
+
+# Echo Summit 14 | limit=16 | par=16
+b b a s b 4 o
+b c b c c a a
+o c b o c c g
+b c b c c c b
+e c b b 4 b c
+e b b a b c c
+
+# Echo Summit 15 | limit=15 | par=14
+b a 3 c c c b
+c y c c b a x
+c a y c c b 3
+b c g b a b x
+a s e o a b o
+a e a a c o e
+
+# Echo Summit 16 | limit=16 | par=15
+b a b a y b 2
+e o a e c a b
+b o b c b a a
+o y b b x c a
+b b b y a b 2
+b g c c s b c
+
+# Echo Summit 17 | limit=15 | par=15
+c c c c a c c
+b c c b a a b
+a b b s c b e
+c g c b a c a
+a b o o c c b
+a b b o b e a
+
+# Echo Summit 18 | limit=15 | par=14
+b g a e b c y
+c o x o x c a
+b x a c y o c
+y 4 c y x y c
+x 4 b b a a a
+c s b b e c x
+
+# Echo Summit 19 | limit=15 | par=14
+c c x b b a s
+c b y b c c a
+b a a a b c b
+a g o c b e y
+e a a a 1 o b
+1 b a e c c o
+
+# Echo Summit 20 | limit=14 | par=14 | boss=1
+b c b b g b a
+c a c 2 b b c
+c c a c a c o
+b b b e c b b
+c b b b a s o
+2 a o a b b e
