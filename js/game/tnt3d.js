@@ -28,14 +28,15 @@
   }
   function panel(html) { const p = $('#tn-panel'); p.innerHTML = html; p.style.display = html ? 'flex' : 'none'; }
   function msg(t, ms) { const m = $('#tn-msg'); m.textContent = t; m.style.opacity = t ? 1 : 0; if (ms) setTimeout(() => { if (m.textContent === t) m.style.opacity = 0; }, ms); }
+  const PK = (f) => { try { window.Poki && window.Poki[f](); } catch (e) { } };
   function act(a) {
     if (a === 'exit') return close(true);
-    if (a === 'pause') { if (!W3 || W3.phase !== 'play') return; paused = true; panel(`<div class="banner" style="font-size:30px">Paused</div><div class="row2"><button class="btn green" data-t="resume">${I('play')}Resume</button><button class="btn grey sm" data-t="exit">${I('home')}Exit</button></div>`); return; }
-    if (a === 'resume') { paused = false; panel(''); last = performance.now(); return; }
-    if (a.slice(0, 5) === 'start') return start(+a.slice(6));
+    if (a === 'pause') { if (!W3 || W3.phase !== 'play') return; PK('stop'); paused = true; panel(`<div class="banner" style="font-size:30px">Paused</div><div class="row2"><button class="btn green" data-t="resume">${I('play')}Resume</button><button class="btn grey sm" data-t="exit">${I('home')}Exit</button></div>`); return; }
+    if (a === 'resume') { const go = () => { paused = false; panel(''); last = performance.now(); }; if (window.Poki) window.Poki.commercialBreak().then((ok) => { if (ok) go(); }); else go(); return; }
+    if (a.slice(0, 5) === 'start') { const again = W3 && W3.phase === 'end', n = +a.slice(6); if (again && window.Poki) { window.Poki.commercialBreak().then((ok) => { if (ok) start(n); }); return; } return start(n); }
     if (a === 'players') return menu();
   }
-  function menu() { stopLoop(); disposeWorld(); W3 = null; root.querySelector('.tn-top').style.visibility = 'hidden'; msg(''); const c = cv.getContext ? null : null;
+  function menu() { PK('stop'); stopLoop(); disposeWorld(); W3 = null; root.querySelector('.tn-top').style.visibility = 'hidden'; msg(''); const c = cv.getContext ? null : null;
     panel(`<div class="banner" style="font-size:32px">${I('cup', 'cupi')}TNT Run</div><div class="tag" style="font-size:14px;max-width:290px">Tiles crumble after you step on them. Keep moving, jump the gaps, dodge the sweepers. Last one standing wins!</div><div class="row2"><button class="btn blue sm" data-t="start:3">3 players</button><button class="btn green sm" data-t="start:4">4 players</button><button class="btn orange sm" data-t="start:5">5 players</button></div><button class="btn grey sm" data-t="exit">${I('home')}Home</button>`); }
 
   /* ---------- layout: canvas is ALWAYS 16:9 ---------- */
@@ -127,7 +128,7 @@
   }
   function step(dt) {
     const Wd = W3; Wd.t += dt;
-    if (Wd.phase === 'count') { Wd.cd -= dt; const n = Math.ceil(Wd.cd); const m = $('#tn-msg'); if (Wd.cd > 0) { if (m.textContent !== '' + n) { m.textContent = '' + n; m.style.opacity = 1; A().tap(); } } else { Wd.phase = 'play'; Wd.t = 0; msg('GO!', 700); A().whoosh(); } }
+    if (Wd.phase === 'count') { Wd.cd -= dt; const n = Math.ceil(Wd.cd); const m = $('#tn-msg'); if (Wd.cd > 0) { if (m.textContent !== '' + n) { m.textContent = '' + n; m.style.opacity = 1; A().tap(); } } else { Wd.phase = 'play'; PK('start'); Wd.t = 0; msg('GO!', 700); A().whoosh(); } }
     const play = Wd.phase === 'play';
     if (play) { Wd.crumbleT += dt; if (Wd.t > 18) { Wd.next -= dt; if (Wd.next <= 0) { Wd.next = Math.max(0.22, 1.1 - (Wd.t - 18) * 0.018); const k = (Math.random() * 3) | 0, lay = Wd.layers[k], i = (Math.random() * lay.st.length) | 0; if (lay.st[i] === 0) { lay.st[i] = 1; lay.tt[i] = 0.5; lay.dirty = true; } } } }
     for (const sw of Wd.sweepers) { sw.a += sw.sp * dt; const L = LAY[sw.k], ax = Math.cos(sw.a), az = Math.sin(sw.a); sw.arm.rotation.y = -sw.a; }
@@ -157,7 +158,7 @@
     updateTiles(dt);
     if (play && Wd.phase === 'play') { if (Wd.alive <= 1 && !Wd.winner) Wd.winner = Wd.players.find((q) => q.alive) || me; if (Wd.alive <= 1 || !me.alive) { if (!Wd.endT) Wd.endT = Wd.t + (me.alive ? 0.7 : 1.4); } if (Wd.endT && Wd.t >= Wd.endT) finish(); }
   }
-  function finish() { const Wd = W3; Wd.phase = 'end'; const me = Wd.players[0]; if (Wd.winner === me) me.place = 1; else if (me.alive) me.place = 1; const pl = me.place || Wd.n, coins = pl === 1 ? 25 : pl === 2 ? 10 : 3, tm = Wd.t | 0; SV.d.coins += coins; SV.persist(); UI.wallet(); if (pl === 1) A().win(); else A().deny(); msg('');
+  function finish() { PK('stop'); const Wd = W3; Wd.phase = 'end'; const me = Wd.players[0]; if (Wd.winner === me) me.place = 1; else if (me.alive) me.place = 1; const pl = me.place || Wd.n, coins = pl === 1 ? 25 : pl === 2 ? 10 : 3, tm = Wd.t | 0; SV.d.coins += coins; SV.persist(); UI.wallet(); if (pl === 1) A().win(); else A().deny(); msg('');
     const ord = pl === 1 ? 'You win!' : 'You came ' + pl + (pl === 2 ? 'nd' : pl === 3 ? 'rd' : 'th'); panel(`<div class="banner" style="font-size:32px">${ord}</div><div class="tag" style="font-size:14px">Survived ${Math.floor(tm / 60)}:${('0' + (tm % 60)).slice(-2)}</div><div class="rew"><span class="chip co">${I('coin', 'sm')}<b>+${coins}</b></span></div><div class="row2"><button class="btn green" data-t="start:${Wd.n}">${I('restart')}Play again</button><button class="btn blue sm" data-t="players">Players</button><button class="btn grey sm" data-t="exit">${I('home')}Home</button></div>`); }
 
   /* ---------- loop ---------- */
@@ -173,6 +174,6 @@
   function open() {
     dom(); G.demoStop(); UI.closeAll(); G.ext = true; G.overlay = true; cv = document.getElementById('c'); root.hidden = false; root.insertBefore(cv, root.firstChild); pr = Math.max(0.5, Math.min(0.85, G.pr())); layout(); menu(); if (!raf) raf = requestAnimationFrame(loop);
   }
-  function close(toMenu) { const t = (f) => { try { f(); } catch (e) { } }; t(() => BH.audio.music('menu')); t(stopLoop); t(disposeWorld); W3 = null; paused = false; root.hidden = true; t(() => { const app = document.getElementById('app'); cv.style.cssText = ''; app.insertBefore(cv, app.firstChild); }); G.ext = false; G.overlay = false; t(() => G.resize()); if (toMenu) t(() => UI.showMenu()); t(() => G.wake()); }
+  function close(toMenu) { PK('stop'); const t = (f) => { try { f(); } catch (e) { } }; t(() => BH.audio.music('menu')); t(stopLoop); t(disposeWorld); W3 = null; paused = false; root.hidden = true; t(() => { const app = document.getElementById('app'); cv.style.cssText = ''; app.insertBefore(cv, app.firstChild); }); G.ext = false; G.overlay = false; t(() => G.resize()); if (toMenu) t(() => UI.showMenu()); t(() => G.wake()); }
   BH.tnt3d = { open, close, start };
 })(window);
