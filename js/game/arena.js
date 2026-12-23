@@ -38,15 +38,16 @@
       const i = { x: 0, z: 0, m: 0, a: aReq > 0, aHeld, b: bReq > 0, bHeld }; if (joy) { const l = Math.hypot(joy.dx, joy.dy); if (l > 0.18) { i.x = joy.dx / l; i.z = joy.dy / l; i.m = Math.min(1, l); } }
       const kx = (keys.ArrowRight || keys.KeyD ? 1 : 0) - (keys.ArrowLeft || keys.KeyA ? 1 : 0), kz = (keys.ArrowDown || keys.KeyS ? 1 : 0) - (keys.ArrowUp || keys.KeyW ? 1 : 0); if ((kx || kz) && !i.m) { const l = Math.hypot(kx, kz); i.x = kx / l; i.z = kz / l; i.m = 1; } return i;
     }
+    const PK = (f) => { try { window.Poki && window.Poki[f](); } catch (e) { } };
     function act(a) {
       if (a === 'exit') return close(true);
-      if (a === 'pause') { if (!W || !W.play || W.over) return; paused = true; panel(`<div class="banner" style="font-size:30px">Paused</div><div class="row2"><button class="btn green" data-t="resume">${I('play')}Resume</button><button class="btn grey sm" data-t="menu">Menu</button></div>`); return; }
-      if (a === 'resume') { paused = false; panel(''); last = performance.now(); return; }
-      if (a.slice(0, 5) === 'start') return start(+a.slice(6));
+      if (a === 'pause') { if (!W || !W.play || W.over) return; PK('stop'); paused = true; panel(`<div class="banner" style="font-size:30px">Paused</div><div class="row2"><button class="btn green" data-t="resume">${I('play')}Resume</button><button class="btn grey sm" data-t="menu">Menu</button></div>`); return; }
+      if (a === 'resume') { const go = () => { paused = false; panel(''); last = performance.now(); }; if (window.Poki) window.Poki.commercialBreak().then((ok) => { if (ok) go(); }); else go(); return; }
+      if (a.slice(0, 5) === 'start') { const again = W && W.shown, n = +a.slice(6); if (again && window.Poki) { window.Poki.commercialBreak().then((ok) => { if (ok) start(n); }); return; } return start(n); }
       if (a === 'menu') return menu();
     }
     function menu() {
-      stop(); dispose(); W = null; paused = false; q('.tn-top').style.visibility = 'hidden'; msg(''); q('.tn-extra').innerHTML = '';
+      PK('stop'); stop(); dispose(); W = null; paused = false; q('.tn-top').style.visibility = 'hidden'; msg(''); q('.tn-extra').innerHTML = '';
       panel(`<div class="banner" style="font-size:32px">${cfg.title}</div><div class="tag" style="font-size:14px;max-width:290px">${cfg.tag}</div><div class="tag">${cfg.optLabel || 'Players'}</div><div class="row2">${cfg.opts.map((o) => `<button class="btn ${o[2] || 'blue'}" data-t="start:${o[1]}">${o[0]}</button>`).join('')}</div><button class="btn grey sm" data-t="exit">${I('home')}Home</button>`);
     }
     function dispose() { if (W && cfg.dispose) cfg.dispose(W); if (W && W.scene) W.scene.traverse((o) => { if (o.geometry && !o._keep) o.geometry.dispose(); }); }
@@ -57,7 +58,7 @@
     }
     function loop(now) {
       raf = requestAnimationFrame(loop); if (!W || paused) { last = now; return; } const fr = now - last; fi += (Math.min(fr, 100) - fi) * 0.08; const dt = Math.min(0.066, fr / 1000 || 0.016); last = now; const t0 = performance.now();
-      if (count > 0) { count -= dt; const c = Math.ceil(count - 0.2); msg(c > 0 ? '' + c : 'GO!'); if (count <= 0.2 && !W.play) { W.play = true; A().go(); setTimeout(() => msg(''), 500); } else if (c !== W._c && c > 0) { W._c = c; A().tick(); } }
+      if (count > 0) { count -= dt; const c = Math.ceil(count - 0.2); msg(c > 0 ? '' + c : 'GO!'); if (count <= 0.2 && !W.play) { W.play = true; PK('start'); A().go(); setTimeout(() => msg(''), 500); } else if (c !== W._c && c > 0) { W._c = c; A().tick(); } }
       const inp = input(); if (aReq > 0) aReq -= dt; if (bReq > 0) bReq -= dt;
       if (W.play) W.t += dt; cfg.update(W, dt, inp); if (W.over && !W.shown) { W.shown = true; finish(); }
       if (cfg.view) cfg.view(W, dt); S.renderer.render(W.scene, W.cam);
@@ -65,11 +66,11 @@
       ft += (performance.now() - t0 - ft) * 0.05; if (fi > 25 && pr > 0.4 && now - lastPr > 900) { pr = Math.max(0.4, pr - 0.1); lastPr = now; fi = 17; layout(); }
     }
     function finish() {
-      const r = cfg.result(W); SV.d.coins += r.coins | 0; SV.persist(); UI.wallet(); if (r.win) A().win(); else A().lose(); msg('');
+      PK('stop'); const r = cfg.result(W); SV.d.coins += r.coins | 0; SV.persist(); UI.wallet(); if (r.win) A().win(); else A().lose(); msg('');
       panel(`<div class="banner" style="font-size:32px">${r.title}</div>${r.lines.map((l) => `<div class="tag" style="font-size:14px">${l}</div>`).join('')}<div class="rew"><span class="chip co">${I('coin', 'sm')}<b>+${r.coins | 0}</b></span></div><div class="row2"><button class="btn green" data-t="start:${W.n}">${I('restart')}Play again</button><button class="btn blue sm" data-t="menu">Menu</button><button class="btn grey sm" data-t="exit">${I('home')}Home</button></div>`);
     }
     function openG() { dom(); G.demoStop(); UI.closeAll(); G.ext = true; G.overlay = true; cv = document.getElementById('c'); root.hidden = false; root.insertBefore(cv, root.firstChild); pr = Math.max(0.5, Math.min(0.85, G.pr())); open_ = true; layout(); menu(); }
-    function close(toMenu) { open_ = false; const t = (f) => { try { f(); } catch (e) { } }; t(() => BH.audio.music('menu')); t(stop); t(dispose); W = null; paused = false; root.hidden = true; t(() => { const app = document.getElementById('app'); cv.style.cssText = ''; app.insertBefore(cv, app.firstChild); }); G.ext = false; G.overlay = false; t(() => G.resize()); if (toMenu) t(() => UI.showMenu()); t(() => G.wake()); }
+    function close(toMenu) { PK('stop'); open_ = false; const t = (f) => { try { f(); } catch (e) { } }; t(() => BH.audio.music('menu')); t(stop); t(dispose); W = null; paused = false; root.hidden = true; t(() => { const app = document.getElementById('app'); cv.style.cssText = ''; app.insertBefore(cv, app.firstChild); }); G.ext = false; G.overlay = false; t(() => G.resize()); if (toMenu) t(() => UI.showMenu()); t(() => G.wake()); }
     return { open: openG, close, start, state: () => W, menu, cfg };
   }
   BH.arena = { make, robotMesh };
