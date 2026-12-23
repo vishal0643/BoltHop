@@ -66,7 +66,7 @@
       <button class="mg" style="--mc:#65c96e;--md:#2f9a3a" data-a="mg:zone"><img class="mgi" alt="" src="${(g.__EMB && g.__EMB['zone-grab.png']) || 'Assets/zone-grab.png'}" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()"><svg viewBox="0 0 64 64"><path d="M10 40c0-14 10-26 24-26s20 8 20 22-10 20-22 20S10 52 10 40z" fill="#65c96e" stroke="#241046" stroke-width="3.5"/><path d="M26 58c-6-6-4-14 4-16" stroke="#ffd43b" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="30" cy="38" r="5" fill="#fff" stroke="#241046" stroke-width="3"/></svg><b>Zone Grab</b><small>Loop around to claim land. Do not get cut!</small></button>
       </div></div><div class="row2" style="margin-top:10px"><button class="btn grey sm" data-a="menu">${I('home')}Home</button></div></div>`,
     levels: () => `<div class="panel"><div class="rib">${I('levels')}Levels</div><div class="tabs" id="tabs"></div><div class="wname" id="wname"></div><div class="scroll"><div class="grid" id="lgrid"></div></div><div class="row2" style="margin-top:10px"><button class="btn grey sm" data-a="menu">${I('home')}Home</button></div></div>`,
-    store: () => `<div class="panel"><div class="rib">${I('store')}Store</div><div class="row2" style="margin-bottom:8px"><span class="chip co">${I('coin', 'sm')}<b class="v-coins"></b></span><span class="chip pw">${I('power', 'sm')}<b class="v-power"></b></span></div>
+    store: () => `<div class="panel"><div class="rib">${I('store')}Store</div><div class="row2" style="margin-bottom:8px"><span class="chip co">${I('coin', 'sm')}<b class="v-coins"></b></span><span class="chip pw">${I('power', 'sm')}<b class="v-power"></b></span></div>${window.Poki ? '<div class="row2" style="margin-bottom:8px"><button class="btn orange sm" data-a="rw:shop">\uD83C\uDFAC Free +100 coins</button></div>' : ''}
       <div class="tabs"><button class="tab" style="--tc:var(--o);--d:var(--o-d)" data-a="stab:robots">${I('robots', 'xs')}Robots</button><button class="tab" style="--tc:var(--b);--d:var(--b-d)" data-a="stab:themes">Blocks</button></div><div class="scroll"><div class="cards" id="cards"></div></div><div class="row2" style="margin-top:10px"><button class="btn grey sm" data-a="menu">${I('home')}Home</button></div></div>`,
     settings: () => `<div class="panel"><div class="rib">${I('settings')}Settings</div><div class="scroll" id="setrows"></div><div class="row2" style="margin-top:8px"><button class="btn green" data-a="back">${I('tick')}Done</button></div></div>`,
     pause: () => `<div class="panel"><div class="rib">${I('pause')}Paused</div><div class="stack"><button class="btn green big" data-a="resume">${I('play')}Resume</button><div class="row2"><button class="btn blue sm" data-a="restart">${I('restart')}Restart</button><button class="btn orange sm" data-a="lvls">${I('levels')}Levels</button><button class="btn blue sm" data-a="settings">${I('settings')}Settings</button><button class="btn grey sm" data-a="menu">${I('home')}Home</button></div></div></div>`,
@@ -90,7 +90,7 @@
     r.innerHTML = html; for (const k in SCREENS) UI.screens[k] = $('sc-' + k);
     buildHud(); renderSoundIcon(); r.addEventListener('click', onClick); r.addEventListener('change', (e) => { if (e.target && e.target.id === 'impf') importFile(e.target.files && e.target.files[0]); }); r.addEventListener('pointerdown', (e) => { const b = e.target.closest('[data-dir]'); if (b) { e.preventDefault(); BH.audio.unlock(); G.press(+b.dataset.dir); } });
     addEventListener('keydown', (e) => { if (e.code === 'Escape' || e.code === 'KeyP') { if (UI.stack.length && UI.top() !== 'menu') { if (UI.top() === 'pause') act('resume'); else if (['levels', 'store', 'settings', 'community', 'custom', 'editor', 'publish'].includes(UI.top())) act(UI.top() === 'settings' ? 'back' : UI.hudOn ? 'pause' : 'menu'); } else if (UI.hudOn && !UI.stack.length) act('pause'); } });
-    addEventListener('resize', () => setTimeout(applyInsets, 50));
+    addEventListener('resize', () => setTimeout(applyInsets, 80)); addEventListener('orientationchange', () => setTimeout(applyInsets, 350)); if (window.visualViewport) visualViewport.addEventListener('resize', () => setTimeout(applyInsets, 120));
     G.cb.hud = hud; G.cb.queue = queue; G.cb.wallet = wallet; G.cb.win = onWin; G.cb.lose = onLose; G.cb.autoHint = (c) => BH.tutorial.onAuto(c);
     applySettings(); wallet(); edPointer(); BH.mini.bindCv();
     showMenu();
@@ -98,7 +98,7 @@
   UI.top = () => UI.stack[UI.stack.length - 1];
 
   /* ---------- screens open/close ---------- */
-  function open(name) { const s = UI.screens[name]; if (!s) return; if (!UI.stack.includes(name)) UI.stack.push(name); s.hidden = false; void s.offsetWidth; s.classList.add('open'); sync(); const b = s.querySelector('.btn.big,.btn'); if (b && name !== 'menu') b.focus({ preventScroll: true }); }
+  function open(name) { const s = UI.screens[name]; if (!s) return; if (window.Poki && name !== 'menu') window.Poki.stop(); if (!UI.stack.includes(name)) UI.stack.push(name); s.hidden = false; void s.offsetWidth; s.classList.add('open'); sync(); const b = s.querySelector('.btn.big,.btn'); if (b && name !== 'menu') b.focus({ preventScroll: true }); }
   function close(name) { const s = UI.screens[name]; if (!s) return; if (name === 'boss' || name === 'tnt') BH.mini.stop(); s.classList.remove('open'); const i = UI.stack.indexOf(name); if (i > -1) UI.stack.splice(i, 1); setTimeout(() => { if (!s.classList.contains('open')) s.hidden = true; }, 230); sync(); }
   function closeAll() { for (const n of UI.stack.slice()) close(n); }
   function sync() { G.overlay = UI.stack.some((n) => n !== 'menu'); applyInsets(); G.wake(); }
@@ -107,14 +107,19 @@
   function applyInsets() {
     if (!G.L) return;
     if (UI.stack.includes('menu')) { const lg = $('logo').getBoundingClientRect(), mb = $('mcenter').getBoundingClientRect(); G.setInsets(lg.bottom + 4, innerHeight - mb.top + 4, 84); return; }
-    if (!UI.hudOn) return; const sb = $('subbar').getBoundingClientRect(), dk = $('deck').getBoundingClientRect(); G.setInsets(sb.bottom + 10, innerHeight - dk.top + 10);
+    if (!UI.hudOn) return; document.documentElement.style.setProperty('--k', (innerHeight <= 560 ? 46 : 56) + 'px');
+    const sb = $('subbar').getBoundingClientRect(), dk = $('deck').getBoundingClientRect();
+    if (matchMedia('(orientation:landscape) and (min-aspect-ratio:13/10)').matches) { /* wide screen: controls sit at the edges, board uses the middle */
+      const dp = $('dpad').getBoundingClientRect(), rs = document.querySelector('.rside').getBoundingClientRect(), ar = $('app') ? $('app').getBoundingClientRect() : { left: 0, right: innerWidth };
+      G.setInsets(sb.bottom + 6, 8, Math.max(dp.right - ar.left, ar.right - rs.left) + 8); return; }
+    G.setInsets(sb.bottom + 10, innerHeight - dk.top + 10);
   }
   UI.applyInsets = applyInsets;
   UI.hudMode = (on) => { UI.hudOn = on; $('hud').hidden = !on; document.body.classList.toggle('kid', !!SV.d.s.kid); if (on) { G.demoStop(); } UI._last = {}; hud(); queue(); applyInsets(); };
   UI.logoFallback = (img) => { img.style.display = 'none'; return; const d = document.createElement('div'); d.className = 'txt'; d.innerHTML = '<span>BOLT</span><span>HOP</span><div class="sub">HOP · SOLVE · CHARGE</div>'; img.replaceWith(d); applyInsets(); };
   function renderSoundIcon() { const h = I(SV.d.s.sound ? 'soundOn' : 'soundOff'); const m = $('m-snd'); if (m) m.innerHTML = h; const b = $('b-sound'); if (b) b.innerHTML = h; }
 
-  function showMenu() { BH.audio.music('menu');
+  function showMenu() { if (window.Poki) window.Poki.stop(); BH.audio.music('menu');
     G.demoStop(); closeAll(); UI.hudOn = false; $('hud').hidden = true; BH.tutorial.end(); G.autoHint = false;
     $('m-play').innerHTML = I('play') + (SV.d.unlocked > 0 ? 'CONTINUE' : 'PLAY'); open('menu'); renderSoundIcon(); wallet(); G.demoStart(); applyInsets();
   }
@@ -149,8 +154,14 @@
   function queue() { const q = $('queue'); if (!q) return; const ang = S.dirAngles(); q.innerHTML = G.queue.map((d) => `<span class="slot d${d}">${arrow(ang[d])}</span>`).join(''); $('hud').classList.toggle('plan', SV.d.s.mode === 'plan' && G.mode !== 'tutorial'); applyInsets(); }
 
   /* ---------- actions ---------- */
+  const PKB = { restart: 1, next: 1, bonusdone: 1, easybonus: 1, resume: 1 }; let pkSkip = false;
+  function reward(kind) {
+    const P = window.Poki; if (!P || P.busy) return; const btn = document.querySelector('[data-a="rw:' + kind + '"]'); if (btn) btn.disabled = true;
+    P.rewardedBreak().then((ok) => { if (!ok) { if (btn) btn.disabled = false; return; } const n = kind === 'win' ? Math.max(0, (UI.lastWin && UI.lastWin.coins) | 0) : 100; SV.d.coins += n; SV.persist(); wallet(); A().coin(); toast('+' + n + ' coins!', 'good'); if (btn) { if (kind === 'win') btn.textContent = '\u2714 +' + n; else btn.disabled = false; } });
+  }
   function act(a) {
     BH.audio.unlock(); const ci = a.indexOf(':'), v = ci < 0 ? a : a.slice(0, ci), arg = ci < 0 ? '' : a.slice(ci + 1);
+    if (PKB[v] && !pkSkip && window.Poki) { window.Poki.commercialBreak().then((ok) => { if (!ok) return; pkSkip = true; try { act(a); } finally { pkSkip = false; } }); return; } /* ad break only on the way back into gameplay */
     switch (v) {
       case 'play': return play();
       case 'menu': return showMenu();
@@ -177,6 +188,7 @@
       case 'sound': SV.d.s.sound = !SV.d.s.sound; SV.d.s.music = SV.d.s.sound; SV.persist(); applySettings(); renderSoundIcon(); A().tap(); return;
       case 'robots': G.demoStop(); closeAll(); renderStore('robots'); open('store'); A().tap(); return;
       case 'res': SV.d.s.res = arg; SV.persist(); G.setLow(); document.querySelectorAll('#resseg button').forEach((b) => b.classList.toggle('on', b.dataset.a === 'res:' + arg)); A().tap(); return;
+      case 'rw': return reward(arg);
       case 'buy': return buy(arg);
       case 'bonusdone': { closeAll(); const D = SV.d.dda; return D.ret < G.total() ? playLevel(D.ret) : act('levels'); }
       case 'easybonus': return startBonus('easy', G.idx);
@@ -270,7 +282,7 @@
     UI.lastWin = r; { const D = SV.d.dda; if (G.mode === 'campaign') { D.w++; D.l = 0; } else if (G.mode === 'bonus') { D.bonus++; if (G.L.bk === 'easy') D.l = 0; } SV.persist(); }
     const sc = UI.screens.win, W = CFG.worlds[G.L.world || 0]; sc.style.setProperty('--accent', W.accent); const st = [...sc.querySelectorAll('.star')]; st.forEach((s, i) => { s.classList.remove('on'); s.style.setProperty('--i', i); });
     $('w-coins').textContent = '0'; $('w-power').textContent = '0'; $('w-unl').innerHTML = ''; $('wrib').textContent = G.mode === 'bonus' ? (G.L.bk === 'hard' ? 'Challenge cleared!' : 'Nice!') : r.stars === 3 ? 'Perfect!' : 'Great!'; $('w-math').innerHTML = winMath(r);
-    let b = ''; if (G.mode === 'bonus') b += `<button class="btn green big pulse" data-a="bonusdone">${I('play')}Continue</button>`; else if (G.mode === 'campaign' && G.L.num === CFG.stageSize) b += `<button class="btn red big pulse" data-a="boss:${G.L.world}">${I('crown')}${SV.d.boss[G.L.world] ? 'Boss again' : 'Boss fight!'}</button>` + (SV.d.boss[G.L.world] && r.hasNext ? '<button class="btn green sm" data-a="next">' + I('play') + 'Next</button>' : ''); else if (r.hasNext) b += `<button class="btn green big pulse" data-a="next">${I('play')}Next</button>`; else b += `<div class="banner" style="font-size:30px">${I('cup', 'cupi')}All done!</div>`; if (G.mode !== 'bonus') b += `<button class="btn blue sm" data-a="restart">${I('restart')}Retry</button><button class="btn orange sm" data-a="lvls">${I('levels')}Levels</button>`; $('w-btns').innerHTML = b;
+    let b = ''; if (G.mode === 'bonus') b += `<button class="btn green big pulse" data-a="bonusdone">${I('play')}Continue</button>`; else if (G.mode === 'campaign' && G.L.num === CFG.stageSize) b += `<button class="btn red big pulse" data-a="boss:${G.L.world}">${I('crown')}${SV.d.boss[G.L.world] ? 'Boss again' : 'Boss fight!'}</button>` + (SV.d.boss[G.L.world] && r.hasNext ? '<button class="btn green sm" data-a="next">' + I('play') + 'Next</button>' : ''); else if (r.hasNext) b += `<button class="btn green big pulse" data-a="next">${I('play')}Next</button>`; else b += `<div class="banner" style="font-size:30px">${I('cup', 'cupi')}All done!</div>`; if (window.Poki && r.coins > 0) b += '<button class="btn orange sm" data-a="rw:win">\uD83C\uDFAC x2 coins</button>'; if (G.mode !== 'bonus') b += `<button class="btn blue sm" data-a="restart">${I('restart')}Retry</button><button class="btn orange sm" data-a="lvls">${I('levels')}Levels</button>`; $('w-btns').innerHTML = b;
     // confetti (short, finite)
     const cf = $('conf'); cf.innerHTML = ''; if (!SV.d.s.reduce && !G.isLow()) { const cols = ['#ff4fa3', '#ffd23d', '#3fd16a', '#3aa9ff', '#8f5bff', '#ff9a2e']; for (let i = 0; i < 16; i++) { const e = document.createElement('i'); e.style.cssText = `left:${Math.random() * 100}%;--x:${(Math.random() - .5) * 160}px;--d:${1.6 + Math.random() * 1.4}s;--dl:${Math.random() * 0.5}s;--cc:${cols[i % 6]}`; cf.appendChild(e); } }
     G.overlay = true; open('win'); for (let i = 0; i < r.stars; i++) setTimeout(() => { st[i].classList.add('on'); A().star(i); }, 350 + i * 300);
