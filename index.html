@@ -28,16 +28,8 @@
 im.onload=function(){l.className='img'};im.src='Assets/Loading.png';
 function draw(v){f.style.transform='scaleX('+Math.max(.02,v)+')';bo.style.left=(2+v*96)+'%';pc.textContent=Math.round(v*100)+'%'}
 function tick(){if(fin)return;var t=Date.now()-t0,k=Math.min(1,t/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,tg=ready?e:Math.min(e,.9);if(tg>sh)sh=tg;draw(sh);
-if(ready&&t>=D){fin=true;draw(1);setTimeout(function(){l.classList.add('off');setTimeout(function(){l.remove()},550)},350);return}setTimeout(tick,40)}
+if(ready&&t>=D){fin=true;draw(1);setTimeout(function(){l.classList.add('off');setTimeout(function(){l.remove();window.__ldgone&&window.__ldgone()},550)},350);return}setTimeout(tick,40)}
 window.__lp=function(){};window.__ldone=function(){ready=true};tick()})();</script>
 <div id="app"><canvas id="c"></canvas><div id="ui"></div></div>
-<script src="https://game-cdn.poki.com/scripts/v2/poki-sdk.js"></script><script src="js/core/poki-bridge.js"></script>
-<script src="js/vendor/three-lite.js"></script>
-<script>__lp(.25)</script><script src="js/config.js"></script>
-<script src="js/core/logic.js"></script><script src="js/core/save.js"></script><script src="js/core/audio.js"></script>
-<script src="js/data/robots.js"></script><script src="js/data/themes.js"></script>
-<script>__lp(.5)</script><script src="js/game/scene.js"></script><script src="js/game/game.js"></script>
-<script src="js/ui/icons.js"></script><script src="js/ui/ui.js"></script><script src="js/ui/tutorial.js"></script><script src="js/ui/minigames.js"></script><script src="js/game/tnt3d.js"></script><script src="js/game/arena.js"></script><script src="js/game/boss3d.js"></script><script src="js/game/floor.js"></script><script src="js/game/zone.js"></script>
-<script>__lp(.7)</script><script src="levels/levels.js"></script>
-<script src="js/core/poki-glue.js"></script><script src="js/main.js"></script>
+<script src="js/core/platform.js"></script>
 </body></html>
